@@ -1,63 +1,175 @@
 # SkillUp
 
-**SkillUp** is a web application designed to connect learners with high-quality educational content. Our platform enables users to access a diverse range of courses, from professional skills to personal development, all within a user-friendly environment.
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 
-## Features
+**SkillUp** is a full-stack course marketplace for discovering courses, enrolling learners, managing course content, and processing purchases. The repository contains separate React and Express applications with a PostgreSQL data layer and Redis-backed support.
 
-- **User Profiles**:
-  - **Learners**: Create accounts to browse, purchase, and track courses.
-  - **Instructors**: Set up profiles to offer courses and manage content.
+> **Living documentation:** this README reflects the repository as it exists today. Keep it and `docs/screenshots/` updated as routes, services, and UI states change.
 
-- **Course Catalog**:
-  - Search and filter courses by keywords, categories, and skill levels.
-  - View detailed course information, including syllabi, instructor bios, and previews.
+## Preview
 
-- **Content Management**:
-  - Create and organize course content, including videos, quizzes, and assignments.
-  - Use editing tools for a seamless content creation experience.
+| Home page | About page |
+|---|---|
+| ![SkillUp home page](docs/screenshots/home.png) | ![SkillUp about page](docs/screenshots/about.png) |
 
-- **Learning Management**:
-  - Track progress, complete assignments, and receive grades.
-  - Access interactive quizzes and assessments with instant feedback.
+## Core capabilities
 
-- **Payment Integration**:
-  - Purchase courses or subscription plans with various payment methods.
-  - Revenue sharing for instructors with transparent commission structures.
+- Role-based learner and instructor accounts
+- Course discovery and detailed course pages
+- Course, lesson, cart, and enrollment management
+- Course reviews and paid-course records
+- User authentication with JWT support
+- PostgreSQL persistence with Sequelize models
+- Redis connection support
+- Responsive React UI and reusable component sections
 
-- **Community and Interaction**:
-  - Participate in discussion forums and live sessions.
-  - Engage with instructors and fellow learners.
+## Architecture
 
-- **Ratings and Reviews**:
-  - Rate and review courses and instructors.
-  - Provide feedback to help others make informed decisions.
+```text
+skillup/
+├── Frontend/
+│   └── frontend/           # React 18 + Vite client
+│       ├── public/         # Static product imagery
+│       └── src/
+│           ├── components/ # Navigation, hero, content, login, and footer UI
+│           └── pages/      # Home, About, Cart, and order views
+└── Backend/
+    ├── server.js           # Express entry point
+    └── src/
+        ├── controllers/    # Authentication, courses, cart, and learner operations
+        ├── middlewares/    # Request validation
+        ├── modules/        # Sequelize models
+        ├── routes/         # Public and protected API route definitions
+        ├── storage/        # PostgreSQL and Redis configuration
+        └── utils/          # Payment, upload, and order helpers
+```
 
-- **Analytics and Reporting**:
-  - Track learning progress and performance metrics.
-  - Access detailed reports for course sales and learner engagement.
+## Tech stack
 
-- **Notifications and Reminders**:
-  - Receive updates about course releases, deadlines, and live sessions.
-  - Get reminders about unfinished courses and upcoming activities.
+| Area | Technology |
+|---|---|
+| Frontend | React 18, Vite, React Router, Axios, Bootstrap, Reactstrap |
+| Backend | Node.js, Express 4 |
+| Database | PostgreSQL, Sequelize |
+| Cache/session | Redis |
+| Authentication | JWT and bcrypt |
+| Media/uploads | Multer and formidable |
 
-## Getting Started
+## API surface
 
-1. **Sign Up**: Create an account as a learner or instructor.
-2. **Explore**: Browse the course catalog and find content that interests you.
-3. **Enroll**: Purchase courses or subscription plans to start learning.
-4. **Engage**: Participate in discussions, complete assignments, and track your progress.
+| Resource | Example routes |
+|---|---|
+| Authentication | `GET /status`, `POST /register`, `POST /login`, `POST /logout` |
+| Courses | `GET /courses`, `POST /courses`, `DELETE /courses/:courseId`, `POST /courses/:courseId/submit` |
+| Lessons | `POST /courses/:courseId/lessons`, `GET /expert/courses/:courseId/lessons`, `PUT .../lessons/:lessonId`, `DELETE .../lessons/:lessonId` |
+| Cart | `POST /cart/:courseId`, `GET /cart`, `DELETE /cart/:courseId`, `POST /checkout`, `POST /process-order` |
+| Learner | Learner routes are defined in `Backend/src/routes/learnerRoutes.js` |
+| Reviews | Review routes are defined in `Backend/src/routes/courseReview.js` |
+
+## Local development
+
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+- PostgreSQL
+- Redis
+
+### 1. Start PostgreSQL and Redis
+
+Ensure PostgreSQL is running and create the database named by `DB_NAME`. Redis should be available at `redis://localhost:6379`.
+
+### 2. Configure the backend
+
+Create `Backend/.env`:
+
+```dotenv
+PORT=5000
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASS=your-password
+DB_NAME=skillup
+JWT_SECRET=replace-with-a-long-random-secret
+```
+
+Keep real secrets out of Git and never commit `.env`.
+
+### 3. Install and start the backend
+
+```bash
+cd Backend
+npm install
+npm run start-server
+```
+
+The API listens on `http://localhost:5000` by default.
+
+### 4. Install and start the frontend
+
+```bash
+cd Frontend/frontend
+npm install
+npm run dev
+```
+
+Vite normally serves the app at `http://localhost:5173`.
+
+### 5. Production build
+
+```bash
+cd Frontend/frontend
+npm run build
+npm run preview
+```
+
+The build output is generated in `Frontend/frontend/dist/`.
+
+## Environment and service notes
+
+- The frontend calls the API at `http://localhost:5000` in login and registration components.
+- Sequelize synchronizes and alters configured database tables during backend startup.
+- Redis is optional for startup but may be required for features that use cache/session helpers.
+- Configure CORS origins before deploying the frontend and API to separate domains.
+- Several frontend sections still contain placeholder copy.
+
+## Updating screenshots
+
+1. Start the frontend with `npm run dev`.
+2. Open the application at the Vite URL.
+3. Capture desktop and mobile views.
+4. Save optimized PNG files under `docs/screenshots/`.
+5. Update this section whenever routes or primary UI states change.
+
+Recommended captures:
+
+- Home page
+- Login dialog
+- Registration page
+- Course/cart flow
+- About page
+- Mobile home and navigation
+
+## Project status
+
+- Replace placeholder marketing copy and sample counters
+- Add or complete course and cart UI flows
+- Centralize the API base URL in the frontend
+- Add automated tests and API documentation
+- Add production deployment configuration
 
 ## Contributing
 
-We welcome contributions to improve the SkillUp platform. Please check our [Contributing Guidelines](CONTRIBUTING.md) for more details.
+1. Create a feature branch.
+2. Make focused frontend or backend changes.
+3. Run the relevant build or lint command.
+4. Add or refresh screenshots for visible UI changes.
+5. Open a pull request with setup or migration notes.
 
+## Authors
 
-## :pencil: **Authors**
-
-### :man: Brian Bett
-- [GitHub](https://github.com/BrianBett125)
-- [LinkedIn](https://www.linkedin.com/in/brian-bett-629a8b22b/)
-
-### :man: Njenga Mwangi
-- [GitHub](https://github.com/willykar)
-- [LinkedIn](https://www.linkedin.com/in/njenga-mwangi-a58009197/)
+- [Brian Bett](https://github.com/BrianBett125)
+- [Njenga Mwangi](https://github.com/willykar)

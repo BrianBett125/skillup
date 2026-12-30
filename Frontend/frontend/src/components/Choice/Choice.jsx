@@ -1,13 +1,12 @@
-import React, { useState } from "react";
+import React from "react";
 import { Container, Row, Col } from "reactstrap";
 
 import chooseImg from "../../../public/why-choose-us.png"
-import "./choice.css";
+import "./Choice.css";
 
 
 
 const Choose = () => {
-  const [showVideo, setShowVideo] = useState(false);
   return (
     <section>
       <Container>
@@ -29,25 +28,7 @@ const Choose = () => {
 
           <Col lg="6" md="6">
             <div className="choose__img">
-              {showVideo ? (
-                <ReactPlayer
-                  url="https://www.youtube.com/watch?v=qFp27TR4Yew"
-                  controls
-                  width="100%"
-                  height="350px"
-                />
-              ) : (
-                <img src={chooseImg} alt="" className="w-100" />
-              )}
-
-              {!showVideo && (
-                <span className="play__icon">
-                  <i
-                    class="ri-play-circle-line"
-                    onClick={() => setShowVideo(!showVideo)}
-                  ></i>
-                </span>
-              )}
+              <img src={chooseImg} alt="Learning session" className="w-100" />
             </div>
           </Col>
         </Row>

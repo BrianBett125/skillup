@@ -1,6 +1,6 @@
 import React from "react";
 import CountUp from "react-countup";
-import './NumberCounter.css'; // Import the CSS file
+import './Number.css';
 
 const NumberCounter = () => {
   return (

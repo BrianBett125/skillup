@@ -1,8 +1,8 @@
 import React from "react"
-import "./about.css"
+import "./About.css"
 import book2 from '../../../public/ebok.jpg'
 import { homeAbout } from '../../../data'
-import Wrapper from '../../components/Wrapper/Wrapper'
+import Wrapper from '../../components/wrapper/Wrapper'
 
 const AboutCard = () => {
   return (
