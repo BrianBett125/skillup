@@ -1,9 +1,9 @@
 import React from "react";
-import "./about.css";
+import "./About.css";
 import { Container, Row, Col } from "reactstrap";
 import aboutImg from "../../../public/about-us.png";
 import CountUp from "react-countup";
-import "./about.css";
+import "./About.css";
 
 const About = () => {
   return (

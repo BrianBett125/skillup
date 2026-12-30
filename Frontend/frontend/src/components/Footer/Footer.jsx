@@ -5,7 +5,7 @@ import { FaXTwitter } from "react-icons/fa6";
 import { FaMeta } from "react-icons/fa6";
 import { Container, Row, Col, ListGroup, ListGroupItem } from "reactstrap";
 
-import "./footer.css";
+import "./Footer.css";
 
 const footerQuickLinks = [
   {
@@ -56,7 +56,7 @@ const Footer = () => {
         <Row>
           <Col lg="3" md="6" className="mb-4">
             <h2 className=" d-flex align-items-center gap-1">
-              <i class="ri-pantone-line"></i> Learners.
+              <i className="ri-pantone-line"></i> Learners.
             </h2>
 
             <div className="follows">
