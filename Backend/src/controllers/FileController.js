@@ -317,8 +317,8 @@ class FileController {
 
         const { courseId, lessonId } = req.params;
 
-        // Find the course and check if it exists and is in draft status
-        const course = await Course.findOne({ where: { id: courseId, expertId: expert.id, status: 'draft' } });
+        // Find the course and verify ownership before checking editable statuses
+        const course = await Course.findOne({ where: { id: courseId, expertId: expert.id } });
         if (!course) {
             return res.status(404).json({ error: 'Course not found' });
         }

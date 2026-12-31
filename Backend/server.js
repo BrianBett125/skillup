@@ -1,4 +1,5 @@
 import express from 'express';
+import corsMiddleware from './src/middlewares/cors.js';
 import syncDatabase from './src/storage/synchronizeDb.js';
 import courseCreationRouter from './src/routes/courseCreationRouters.js';
 import cartRouter from './src/routes/cartRoute.js';
@@ -9,6 +10,7 @@ import learnerRouter from './src/routes/learnerRoutes.js';
 const app = express();
 const port = process.env.PORT || 5000;
 
+app.use(corsMiddleware);
 app.use(express.json());
 app.use(courseCreationRouter);
 app.use(cartRouter);

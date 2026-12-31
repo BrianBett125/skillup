@@ -7,6 +7,7 @@ import Lesson from '../modules/lesson.js';
 import Cart from '../modules/Cart.js';
 import Order from '../modules/order.js';
 import UserPurchasedCourse from '../modules/purchasedCourse.js';
+import ExpertPurchasedCourse from '../modules/expertPurchasedCourses.js';
 import Admin from '../modules/admin.js';
 
 

@@ -25,13 +25,16 @@ export const addToCart = async (req, res) => {
         if (!courseId) {
             return res.status(400).json({ error: 'Course ID is required' });
         }
+        if (!isUuid(courseId)) {
+            return res.status(400).json({ error: 'Invalid course ID' });
+        }
 
         const course = await Course.findByPk(courseId);
-        if (course.status !== 'approved') {
-            return res.status(400).json({ error: 'Course is not ready for purchase' });
-        }
         if (!course) {
             return res.status(404).json({ error: 'Course not found' });
+        }
+        if (course.status !== 'approved') {
+            return res.status(400).json({ error: 'Course is not ready for purchase' });
         }
         const existingCart = await Cart.findOne({ where: { userId: user.id, courseId } });
         if (existingCart) {
