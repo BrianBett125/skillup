@@ -1,233 +1,169 @@
-# SkillUp
+# SKILLUP
 
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Live Demo](https://img.shields.io/badge/Vercel-skillup--zeta.vercel.app-000000?logo=vercel&logoColor=white)](https://skillup-zeta.vercel.app/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev/)
-[![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)](https://expressjs.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Redis](https://img.shields.io/badge/Redis-4_client-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![React Router](https://img.shields.io/badge/React_Router-6-CA4245?logo=reactrouter&logoColor=white)](https://reactrouter.com/)
 
-SkillUp is a full-stack course marketplace with separate Express (`Backend/`) and React + Vite (`Frontend/frontend/`) applications, backed by PostgreSQL (Sequelize) and Redis.
+**Train smarter. Play better.**
 
-This is a **living README**. Update it and `docs/screenshots/` whenever routes, models, env vars, known issues, or UI states change.
+SKILLUP is a football training web app focused on structured, repeatable sessions across 8 skills and 6 progression levels. The frontend in `Frontend/frontend/` matches the live deployment at [https://skillup-zeta.vercel.app/](https://skillup-zeta.vercel.app/) and tracks XP, levels, daily missions, streaks, and completed drills in local browser storage.
 
 ## App Screenshots
 
-Current captures live in `docs/screenshots/`. Both were taken against the Vite dev server and reflect the current UI, including placeholder copy and sample counters.
+All captures below were taken from [https://skillup-zeta.vercel.app/](https://skillup-zeta.vercel.app/) at `1440x900` (full-page capture) and stored under `docs/screenshots/`.
 
-### Home Page (`/`)
+### Home (`/`)
 
-`docs/screenshots/home.png` (1920x4949, full-page capture): top navigation bar, hero section, stats strip, "Why Choose Us" section, app store badges, and footer.
+Hero section with tilted player preview card, Why SKILLUP, 8-skill training system, How It Works, free workout preview (`First Touch Builder`), Weekly XP and Daily Streak progress cards, player feedback, full access pricing (`€4.99 one-time`), and FAQ accordion.
 
 <p align="center">
-  <img src="docs/screenshots/home.png" alt="SkillUp Home Page" width="85%" />
+  <img src="docs/screenshots/home.png" alt="SKILLUP Home Page" width="85%" />
 </p>
 
-### About Page (`/about`)
+### Program Roadmap (`/program`)
 
-`docs/screenshots/about.png` (1920x1126): navigation bar, About section with `react-countup` metrics, and footer. Note: currently displays placeholder lorem ipsum and unrelated sample metrics (for example "Patient Around World").
+Six-level progression roadmap (`BEGINNER` through `MASTER`). Level 1 is marked `Available` in preview mode; levels 2 to 6 are marked `Locked in preview`.
 
 <p align="center">
-  <img src="docs/screenshots/about.png" alt="SkillUp About Page" width="85%" />
+  <img src="docs/screenshots/program.png" alt="SKILLUP Program Roadmap" width="85%" />
+</p>
+
+### Training Hub / Dashboard (`/dashboard`)
+
+Displays current level, XP progress bar, daily streak, total training minutes, completed workouts count, recommended workout (`First Touch Builder`), interactive daily missions, recent achievements, and quick access links.
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="SKILLUP Dashboard" width="85%" />
+</p>
+
+### Training Library (`/workouts`)
+
+Two-column catalog of all 6 focused sessions with level badge, duration, drill count, and direct link to each workout detail view.
+
+<p align="center">
+  <img src="docs/screenshots/workouts.png" alt="SKILLUP Workouts Library" width="85%" />
+</p>
+
+### Workout Detail (`/workouts/:slug`)
+
+Example capture of `First Touch Builder` (`/workouts/player-first-touch`). Each exercise shows category, difficulty, target reps/time, XP reward, `How:` instructions, `Goal:`, and a `COMPLETE` button that awards XP and updates progress.
+
+<p align="center">
+  <img src="docs/screenshots/workout-detail.png" alt="SKILLUP Workout Detail" width="85%" />
+</p>
+
+### Create Profile (`/signup`, `/login`)
+
+Onboarding form where players pick a username, experience level (`BEGINNER`, `PLAYER`, `ADVANCED`), field position (10 positions: `GK` to `ST`), and main training goal.
+
+<p align="center">
+  <img src="docs/screenshots/signup.png" alt="SKILLUP Create Profile" width="85%" />
+</p>
+
+### Player Profile (`/profile`)
+
+Shows player metadata (`position · experience · goal`), level progress bar, total XP earned, streak days, unlocked badges, and a 14-day activity grid.
+
+<p align="center">
+  <img src="docs/screenshots/profile.png" alt="SKILLUP Player Profile" width="85%" />
+</p>
+
+### Checkout (`/checkout`)
+
+Full-access summary (`€4.99 one-time`) and payment integration notice. Checkout is intentionally disabled until a real Stripe Checkout session and webhook are connected.
+
+<p align="center">
+  <img src="docs/screenshots/checkout.png" alt="SKILLUP Checkout" width="85%" />
+</p>
+
+### Help Center (`/faq`)
+
+Expandable FAQ list covering the program, one-time pricing, home training, XP rules, purchase emails, and local progress storage.
+
+<p align="center">
+  <img src="docs/screenshots/faq.png" alt="SKILLUP Help Center FAQ" width="85%" />
 </p>
 
 ### Screenshot Coverage
 
-| Route | Component | Capture | Status |
-|---|---|---|---|
-| `/` | `Frontend/frontend/src/pages/Home/Home.jsx` | [`docs/screenshots/home.png`](docs/screenshots/home.png) | Captured |
-| `/about` | `Frontend/frontend/src/pages/About/About.jsx` | [`docs/screenshots/about.png`](docs/screenshots/about.png) | Captured |
-| `/login` | `Frontend/frontend/src/components/Login/Login.jsx` | None | Missing |
-| `/register` | `Frontend/frontend/src/components/Register/Register.jsx` | None | Missing |
-| `/cart` | `Frontend/frontend/src/pages/Cart/Cart.jsx` | None | Unrouted in `App.jsx` |
+| Route | Page Component | Screenshot |
+|---|---|---|
+| `/` | `Frontend/frontend/src/pages/HomePage.jsx` | [`docs/screenshots/home.png`](docs/screenshots/home.png) |
+| `/program` | `Frontend/frontend/src/pages/ProgramPage.jsx` | [`docs/screenshots/program.png`](docs/screenshots/program.png) |
+| `/dashboard` | `Frontend/frontend/src/pages/DashboardPage.jsx` | [`docs/screenshots/dashboard.png`](docs/screenshots/dashboard.png) |
+| `/workouts` | `Frontend/frontend/src/pages/WorkoutsPage.jsx` | [`docs/screenshots/workouts.png`](docs/screenshots/workouts.png) |
+| `/workouts/:slug` | `Frontend/frontend/src/pages/WorkoutDetailPage.jsx` | [`docs/screenshots/workout-detail.png`](docs/screenshots/workout-detail.png) |
+| `/signup`, `/login` | `Frontend/frontend/src/pages/SignupPage.jsx` | [`docs/screenshots/signup.png`](docs/screenshots/signup.png) |
+| `/profile` | `Frontend/frontend/src/pages/ProfilePage.jsx` | [`docs/screenshots/profile.png`](docs/screenshots/profile.png) |
+| `/checkout` | `Frontend/frontend/src/pages/CheckoutPage.jsx` | [`docs/screenshots/checkout.png`](docs/screenshots/checkout.png) |
+| `/faq` | `Frontend/frontend/src/pages/FaqPage.jsx` | [`docs/screenshots/faq.png`](docs/screenshots/faq.png) |
 
-## Current Status
+## How the App Works
 
-The backend implements most of the core domain API (auth, course creation, admin review, learner discovery, cart, and order processing). The frontend is currently a landing-page shell with partially wired auth dialogs and unfinished commerce views.
+### Progression System
 
-### Known Blockers and Remaining Gaps
+- **8 core skills**: Ball Mastery, First Touch, Dribbling, 1v1 Skills, Speed & Agility, Finishing, Weak Foot, Football IQ.
+- **6 levels and workouts** (3 exercises each, 18 drills total):
+  1. `beginner-ball` — **Ball Control Starter** (Level 1, 14 min, +130 XP, Ball Mastery)
+  2. `player-first-touch` — **First Touch Builder** (Level 2, 18 min, +170 XP, First Touch)
+  3. `advanced-1v1` — **1v1 Creator** (Level 3, 22 min, +220 XP, 1v1 Skills)
+  4. `elite-finishing` — **Elite Finisher** (Level 4, 25 min, +255 XP, Finishing)
+  5. `pro-speed` — **Pro Speed Session** (Level 5, 20 min, +270 XP, Speed & Agility)
+  6. `master-iq` — **Master The Game** (Level 6, 28 min, +315 XP, Football IQ)
 
-**Backend**
-- `Backend/src/controllers/UsersController.js` is empty.
-- `Backend/src/routes/videoRoutes.js` is not mounted in `Backend/server.js` and imports missing `videoController` and `authMiddleware` files.
-- `POST /process-order` in `Backend/src/controllers/cartController.js` accepts `{ orderId, paid }` without authentication and uses simulated payment data from `Backend/src/utils/processPayment.js`.
-- `GET /learner/courses/:courseId/lessons` in `Backend/src/controllers/LearnerController.js` checks login only, not whether the learner purchased the course.
-- `Backend/tests/backendBlockers.test.js` runs deterministic unit and regression checks via `npm test` (`node --test`), but full Postgres/Redis integration tests are not yet added.
+### State, XP, and Persistence
 
-**Frontend**
-- `Frontend/frontend/src/StoreContext.jsx` is commented out.
-- `Frontend/frontend/src/pages/Cart/Cart.jsx` and `Frontend/frontend/src/pages/PlaceOrder/PlaceOrder.jsx` (syntax error on line 12) are unfinished and not routed in `Frontend/frontend/src/App.jsx`, even though `Navbar.jsx` links to `/cart`.
-- `Frontend/dashboard.jsx` is empty.
-- `Login.jsx` and `Register.jsx` now match the backend API payloads and use `Frontend/frontend/src/api.js` (`VITE_API_URL`, default `http://localhost:5000`).
+All progression logic is isolated in `Frontend/frontend/src/state/progressStore.js` and persisted via `localStorage` under the key `skillup_player_state_v1` in `Frontend/frontend/src/context/SkillupContext.jsx`:
 
-### Fixed Recently (PR #3 and auth alignment)
-- Added `Backend/src/utils/similarityTest.js` (`areSimilar`, `levenshteinDistance`) and un-ignored it in `Backend/.gitignore`.
-- Imported `ExpertPurchasedCourse` in `Backend/src/storage/synchronizeDb.js`.
-- Validated UUIDs and fixed the null check order in `Backend/src/controllers/cartController.js` (`addToCart`).
-- Removed the hardcoded `status: 'draft'` filter in `Backend/src/controllers/FileController.js` (`deleteLesson`).
-- Implemented `Backend/src/middlewares/cors.js` (`CORS_ORIGIN`, default `http://localhost:5173`) and mounted it before `express.json()` in `Backend/server.js`.
-- Enabled `"test": "node --test"` in `Backend/package.json`.
-- Aligned `Login.jsx` and `Register.jsx` with `Backend/src/controllers/AuthController.js` and `Backend/src/middlewares/inputValidation.js`.
+- **Initial player state**: `username: "Player"`, `experienceLevel: "PLAYER"`, `position: "CM"`, `mainGoal: "Ball mastery"`, `xp: 180`, `streakDays: 3`, `totalMinutes: 42`.
+- **Level formula**: `XP_PER_LEVEL = 300`. `level = Math.floor(xp / 300) + 1`, `progressPercent = Math.round(((xp % 300) / 300) * 100)`.
+- **Completing drills**: clicking `COMPLETE` on `/workouts/:slug` awards that drill's XP once and disables duplicate claims. When all 3 drills in a workout are finished, the workout slug is added to `completedWorkouts` and its duration is added to `totalMinutes`.
+- **Daily missions**: toggling any mission on `/dashboard` adds or removes its XP (`+60`, `+40`, `+50` XP).
+- **Onboarding**: submitting `/signup` saves username (blank defaults to `Player`), experience level, position, and main goal, then navigates to `/dashboard`.
+- **Payments and auth**: checkout on `/checkout` is intentionally disabled until Stripe Checkout and webhook verification are connected. No fake payments are simulated.
+
+### Responsive Navigation
+
+- **Desktop**: sticky top bar (`Program`, `Dashboard`, `Workouts`, `FAQ`, `START TRAINING` button).
+- **Mobile (`<= 820px`)**: bottom tab bar (`Home`, `Program`, `Train`, `Profile`).
 
 ## Repository Layout
 
 ```text
 skillup/
-├── Backend/
-│   ├── server.js                  # Express entry point (mounts 5 routers)
-│   ├── package.json               # ES modules, npm run start-server
-│   └── src/
-│       ├── controllers/           # App, Auth, File, cart, CourseReview, Learner, Users (empty)
-│       ├── middlewares/           # inputValidation, creatingCourse, addLessonValidation, updatLessonValidation, cors (empty)
-│       ├── modules/               # Sequelize models (9 files)
-│       ├── routes/                # auth, courseCreation, cart, courseReview, learner, video (unmounted)
-│       ├── storage/               # db.js (Postgres), redis.js, synchronizeDb.js
-│       └── utils/                 # orderIdCreation, processPayment (simulated), expertOrderProcessor, parseForm, customWelcome
 ├── Frontend/
-│   ├── dashboard.jsx              # Empty placeholder
-│   └── frontend/                  # React 18 + Vite 5 client
-│       ├── public/                # Static images
+│   └── frontend/
+│       ├── index.html
+│       ├── package.json
+│       ├── vercel.json              # SPA rewrites for direct route loads
 │       └── src/
-│           ├── components/        # Navbar, Header, Wrapper, Choice, PlayStore, Footer, Login, Register, etc.
-│           ├── pages/             # Home, About, Cart (incomplete), PlaceOrder (incomplete)
-│           ├── App.jsx            # Route definitions
-│           └── StoreContext.jsx   # Commented out
+│           ├── App.jsx              # Route definitions (9 pages)
+│           ├── main.jsx             # BrowserRouter + SkillupProvider
+│           ├── index.css            # Dark theme design tokens & responsive layout
+│           ├── components/
+│           │   └── Layout.jsx       # Navbar, Footer, MobileNav
+│           ├── context/
+│           │   └── SkillupContext.jsx
+│           ├── data/
+│           │   └── skillupData.js   # Skills, workouts, drills, missions, FAQs
+│           ├── pages/               # HomePage, ProgramPage, DashboardPage, WorkoutsPage,
+│           │                        # WorkoutDetailPage, SignupPage, ProfilePage, CheckoutPage, FaqPage
+│           └── state/
+│               ├── progressStore.js
+│               └── progressStore.test.js
+├── Backend/                         # Legacy Express + Postgres + Redis backend (unchanged)
 └── docs/
-    └── screenshots/               # home.png, about.png
+    └── screenshots/                 # 9 captures from https://skillup-zeta.vercel.app/
 ```
-
-## Tech Stack
-
-| Layer | Technologies |
-|---|---|
-| Frontend | React 18, Vite 5, React Router 6, Axios, Bootstrap 5, Reactstrap 9, `react-icons`, `react-countup` |
-| Backend | Node.js (ES modules), Express 4 |
-| Database | PostgreSQL via Sequelize 6 (`pg`, `pg-hstore`) |
-| Sessions | Redis (`redis` v4) storing UUID tokens under `auth_<token>` |
-| Auth & Uploads | `bcrypt`, `multer`, `formidable`, `uuid`, `nanoid` |
-
-Note: `jsonwebtoken` is installed in `Backend/package.json` and imported in `Backend/src/controllers/AuthController.js:5`, but login currently issues Redis-stored UUIDs sent in the `X-Token` header, not JWTs.
-
-## Data Model
-
-| Model file | Table | Key fields & notes |
-|---|---|---|
-| `Backend/src/modules/users.js` | `learners` | UUID `id`, `firstName`, `lastName`, unique `email`, `password`, `role` (`learner`) |
-| `Backend/src/modules/expert.js` | `experts` | UUID `id`, `firstName`, `lastName`, `email`, `password`, `paymentMethod` (`mpesa`/`bank`), bank/mpesa fields, `role` (`expert`) |
-| `Backend/src/modules/admin.js` | `admins` | UUID `id`, `firstName`, `lastName`, unique `email`, `password`, `role` (`admin`), `category` |
-| `Backend/src/modules/course.js` | `courses` | UUID `id`, `expertId`, `topic`, `description`, `category` (9 enum values), `price`, `status` (`draft`, `pending approval`, `approved`, `rejected`) |
-| `Backend/src/modules/lesson.js` | `lessons` | UUID `id`, `courseId` (cascade delete), `title`, `description`, `contentPath`, `videoPath` |
-| `Backend/src/modules/Cart.js` | `carts` | UUID `id`, `userId`, `courseId` |
-| `Backend/src/modules/order.js` | `orders` | 6-char `id` (`nanoid`), `userId`, `totalAmount`, `status` (`pending`, `completed`, `failed`, `canceled`, `refund-requested`), `paymentDetails` (JSONB), `courseIds` |
-| `Backend/src/modules/purchasedCourse.js` | `user_purchased_courses` | UUID `id`, `userId`, `courseId`, `purchaseDate` |
-| `Backend/src/modules/expertPurchasedCourses.js` | `expert_purchased_courses` | UUID `id`, `expertId`, `courseId`, `amount` (80% of course price), `paymentStatus` (`not disbursed`/`disbursed`). Imported in `synchronizeDb.js`. |
-
-## API Reference
-
-Mounted in `Backend/server.js`. Protected endpoints read the session token from the `X-Token` request header (TTL: 2h admin, 5h expert, 24h learner).
-
-### Auth and Health (`Backend/src/routes/authRoutes.js`)
-
-| Method | Path | Handler |
-|---|---|---|
-| `GET` | `/status` | `AppController.getStatus` (Postgres + Redis status) |
-| `POST` | `/register` | `validateRegistration`, `register` |
-| `POST` | `/login` | `login` |
-| `POST` | `/logout` | `logout` |
-
-### Expert Courses and Lessons (`Backend/src/routes/courseCreationRouters.js`)
-
-| Method | Path | Handler |
-|---|---|---|
-| `GET` | `/expert/welcome-note` | `FileController.getWelcomeNote` |
-| `POST` | `/courses` | `validateCourseCreation`, `FileController.createNewCourse` |
-| `GET` | `/courses` | `FileController.getExpertCourses` |
-| `GET` | `/expert-paid-courses` | `FileController.getExpertPaidCourses` |
-| `DELETE` | `/courses/:courseId` | `FileController.deleteCourse` |
-| `POST` | `/courses/:courseId/submit` | `FileController.submitCourse` |
-| `POST` | `/courses/:courseId/lessons` | `uploadFiles`, `validateLesson`, `FileController.addLesson` |
-| `GET` | `/expert/courses/:courseId/lessons` | `FileController.getLessonsByCourse` |
-| `PUT` | `/courses/:courseId/lessons/:lessonId` | `FileController.updateLesson` |
-| `DELETE` | `/courses/:courseId/lessons/:lessonId` | `FileController.deleteLesson` |
-
-### Admin Review (`Backend/src/routes/courseReview.js`)
-
-| Method | Path | Handler |
-|---|---|---|
-| `GET` | `/admin/welcome-note` | `CourseReviewController.getWelcomeNote` |
-| `GET` | `/admin/courses` | `CourseReviewController.getCoursesOfAdminExpertise` |
-| `POST` | `/admin/courses/:courseId/approve` | `CourseReviewController.approveCourse` |
-| `POST` | `/admin/courses/:courseId/reject` | `CourseReviewController.rejectCourse` |
-
-### Learner Discovery (`Backend/src/routes/learnerRoutes.js`)
-
-| Method | Path | Handler |
-|---|---|---|
-| `GET` | `/learner/welcome-note` | `LearnerController.getWelcomeNote` |
-| `GET` | `/learner/available-courses` | `LearnerController.getAvailableCourses` |
-| `GET` | `/learner/search` | `LearnerController.searchCourse` |
-| `GET` | `/learner/purchased-courses` | `LearnerController.getLearnerPurchasedCourses` |
-| `GET` | `/learner/courses/:courseId/lessons` | `LearnerController.getLessonsBasedOnCourseId` |
-
-### Cart and Orders (`Backend/src/routes/cartRoute.js`)
-
-| Method | Path | Handler |
-|---|---|---|
-| `POST` | `/cart/:courseId` | `addToCart` |
-| `GET` | `/cart` | `viewCart` |
-| `DELETE` | `/cart/:courseId` | `removeFromCart` |
-| `POST` | `/checkout` | `checkout` |
-| `POST` | `/process-order` | `processOrder` (simulated payment in `processPayment.js`) |
-
-Unmounted: `Backend/src/routes/videoRoutes.js` defines `POST /create` and `GET /purchased` referencing missing modules.
 
 ## Local Development
 
 ### Prerequisites
 
 - Node.js 18+
-- PostgreSQL
-- Redis running at `redis://localhost:6379` (hardcoded in `Backend/src/storage/redis.js:5`)
-
-### Backend Environment
-
-Create `Backend/.env` with the variables read by `Backend/server.js:10` and `Backend/src/storage/db.js:8-12`:
-
-```dotenv
-PORT=5000
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=postgres
-DB_PASS=your-password
-DB_NAME=skillup
-CORS_ORIGIN=http://localhost:5173
-```
-
-Optional frontend env (`Frontend/frontend/.env`):
-
-```dotenv
-VITE_API_URL=http://localhost:5000
-```
-
-Do not commit `.env` (already ignored by `Backend/.gitignore`).
 
 ### Install and Run
-
-Backend:
-
-```bash
-cd Backend
-npm install
-npm run start-server
-```
-
-Backend tests:
-
-```bash
-cd Backend
-npm test
-```
-
-Frontend:
 
 ```bash
 cd Frontend/frontend
@@ -235,27 +171,26 @@ npm install
 npm run dev
 ```
 
-Frontend build and lint:
+### Build, Lint, and Test
 
 ```bash
 cd Frontend/frontend
+
+# Unit tests (Node built-in test runner)
+node --test src/state/progressStore.test.js
+
+# Production build
 npm run build
-npm run lint
+
+# ESLint on active source files
+npx eslint src/App.jsx src/main.jsx src/components/Layout.jsx src/context/SkillupContext.jsx src/data/skillupData.js src/state/progressStore.js src/pages/HomePage.jsx src/pages/ProgramPage.jsx src/pages/DashboardPage.jsx src/pages/WorkoutsPage.jsx src/pages/WorkoutDetailPage.jsx src/pages/SignupPage.jsx src/pages/ProfilePage.jsx src/pages/CheckoutPage.jsx src/pages/FaqPage.jsx
 ```
-
-## Updating Screenshots
-
-1. Start the frontend (`cd Frontend/frontend && npm run dev`).
-2. Capture updated views and save PNG files under `docs/screenshots/`.
-3. Update the **App Screenshots** section and **Screenshot Coverage** table above in the same commit.
 
 ## Verification Log
 
-Checked against commit `da11948` (base `origin/master`):
-- Pass 1: Read `Backend/server.js`, all files in `Backend/src/routes/`, `Backend/src/modules/`, `Backend/src/controllers/`, `Backend/src/storage/`, `Backend/src/middlewares/`, and `Backend/src/utils/`.
-- Pass 2: Verified `process.env.*` usage, hardcoded `localhost:5000` URLs, route declarations, and `Backend/.gitignore` via grep/shell commands.
-- Pass 3: Inspected `docs/screenshots/home.png` (1920x4949) and `docs/screenshots/about.png` (1920x1126) directly as images.
-- Unverified: Runtime execution of backend startup, frontend `npm run dev` / `npm run build`, and live API requests (dependencies are not installed and Postgres/Redis were not started in this docs-only pass).
+- Live capture: Playwright crawled 14 routes on `https://skillup-zeta.vercel.app/` and saved 9 key screenshots into `docs/screenshots/`.
+- Build and tests: `node --test src/state/progressStore.test.js` (`4/4` pass), `npm run build` (clean production bundle), ESLint (`0` errors, `0` warnings on active files).
+- Interactive checks via Playwright against `vite preview`: mission toggle (`180 -> 240 XP`), exercise completion (`240 -> 280 XP`, `COMPLETED` state), and `/signup` profile creation (`Welcome back, Alex10.`).
 
 ## Authors
 
