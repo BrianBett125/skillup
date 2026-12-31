@@ -44,26 +44,29 @@ Current captures live in `docs/screenshots/`. Both were taken against the Vite d
 
 The backend implements most of the core domain API (auth, course creation, admin review, learner discovery, cart, and order processing). The frontend is currently a landing-page shell with partially wired auth dialogs and unfinished commerce views.
 
-### Known Blockers and Broken Wiring
+### Known Blockers and Remaining Gaps
 
 **Backend**
-- `Backend/src/controllers/FileController.js:11` imports `../utils/similarityTest.js`, which is gitignored (`Backend/.gitignore:6`) and absent from the repo. Node will fail to load `FileController.js` until that module is added or the import is removed.
-- `Backend/src/storage/synchronizeDb.js` does not import `Backend/src/modules/expertPurchasedCourses.js`, so `sequelize.sync({ alter: true })` will not create the `expert_purchased_courses` table.
-- `Backend/src/middlewares/cors.js` and `Backend/src/controllers/UsersController.js` are empty. No CORS middleware is registered in `Backend/server.js`.
+- `Backend/src/controllers/UsersController.js` is empty.
 - `Backend/src/routes/videoRoutes.js` is not mounted in `Backend/server.js` and imports missing `videoController` and `authMiddleware` files.
-- `Backend/src/controllers/cartController.js:29-35`: `addToCart` reads `course.status` before checking `if (!course)`.
-- `Backend/src/controllers/FileController.js:317-322`: `deleteLesson` queries `status: 'draft'`, making the later `rejected` check unreachable.
 - `POST /process-order` in `Backend/src/controllers/cartController.js` accepts `{ orderId, paid }` without authentication and uses simulated payment data from `Backend/src/utils/processPayment.js`.
 - `GET /learner/courses/:courseId/lessons` in `Backend/src/controllers/LearnerController.js` checks login only, not whether the learner purchased the course.
-- `Backend/package.json` has no test suite (`npm test` exits with error).
+- `Backend/tests/backendBlockers.test.js` runs deterministic unit and regression checks via `npm test` (`node --test`), but full Postgres/Redis integration tests are not yet added.
 
 **Frontend**
-- `Frontend/frontend/src/components/Register/Register.jsx` posts `{ first_name, second_name, email, password, roles }` and checks `res.data.status === "Success"`. The backend expects `{ firstName, lastName, email, password, password2, role }` (plus payment fields for experts) and returns `{ learnerId }` or `{ expertId }`.
-- `Frontend/frontend/src/components/Login/Login.jsx` omits `role`, sends `withCredentials: true`, and checks `res.data.status === "Success"`. The backend requires `role` and returns `{ message, <role>Id, 'X-Token' }`.
 - `Frontend/frontend/src/StoreContext.jsx` is commented out.
 - `Frontend/frontend/src/pages/Cart/Cart.jsx` and `Frontend/frontend/src/pages/PlaceOrder/PlaceOrder.jsx` (syntax error on line 12) are unfinished and not routed in `Frontend/frontend/src/App.jsx`, even though `Navbar.jsx` links to `/cart`.
-- API base URL `http://localhost:5000` is hardcoded in `Login.jsx:18` and `Register.jsx:22`.
 - `Frontend/dashboard.jsx` is empty.
+- `Login.jsx` and `Register.jsx` now match the backend API payloads and use `Frontend/frontend/src/api.js` (`VITE_API_URL`, default `http://localhost:5000`).
+
+### Fixed Recently (PR #3 and auth alignment)
+- Added `Backend/src/utils/similarityTest.js` (`areSimilar`, `levenshteinDistance`) and un-ignored it in `Backend/.gitignore`.
+- Imported `ExpertPurchasedCourse` in `Backend/src/storage/synchronizeDb.js`.
+- Validated UUIDs and fixed the null check order in `Backend/src/controllers/cartController.js` (`addToCart`).
+- Removed the hardcoded `status: 'draft'` filter in `Backend/src/controllers/FileController.js` (`deleteLesson`).
+- Implemented `Backend/src/middlewares/cors.js` (`CORS_ORIGIN`, default `http://localhost:5173`) and mounted it before `express.json()` in `Backend/server.js`.
+- Enabled `"test": "node --test"` in `Backend/package.json`.
+- Aligned `Login.jsx` and `Register.jsx` with `Backend/src/controllers/AuthController.js` and `Backend/src/middlewares/inputValidation.js`.
 
 ## Repository Layout
 
@@ -116,7 +119,7 @@ Note: `jsonwebtoken` is installed in `Backend/package.json` and imported in `Bac
 | `Backend/src/modules/Cart.js` | `carts` | UUID `id`, `userId`, `courseId` |
 | `Backend/src/modules/order.js` | `orders` | 6-char `id` (`nanoid`), `userId`, `totalAmount`, `status` (`pending`, `completed`, `failed`, `canceled`, `refund-requested`), `paymentDetails` (JSONB), `courseIds` |
 | `Backend/src/modules/purchasedCourse.js` | `user_purchased_courses` | UUID `id`, `userId`, `courseId`, `purchaseDate` |
-| `Backend/src/modules/expertPurchasedCourses.js` | `expert_purchased_courses` | UUID `id`, `expertId`, `courseId`, `amount` (80% of course price), `paymentStatus` (`not disbursed`/`disbursed`). Not yet imported in `synchronizeDb.js`. |
+| `Backend/src/modules/expertPurchasedCourses.js` | `expert_purchased_courses` | UUID `id`, `expertId`, `courseId`, `amount` (80% of course price), `paymentStatus` (`not disbursed`/`disbursed`). Imported in `synchronizeDb.js`. |
 
 ## API Reference
 
@@ -196,6 +199,13 @@ DB_PORT=5432
 DB_USER=postgres
 DB_PASS=your-password
 DB_NAME=skillup
+CORS_ORIGIN=http://localhost:5173
+```
+
+Optional frontend env (`Frontend/frontend/.env`):
+
+```dotenv
+VITE_API_URL=http://localhost:5000
 ```
 
 Do not commit `.env` (already ignored by `Backend/.gitignore`).
@@ -208,6 +218,13 @@ Backend:
 cd Backend
 npm install
 npm run start-server
+```
+
+Backend tests:
+
+```bash
+cd Backend
+npm test
 ```
 
 Frontend:
