@@ -3,6 +3,4 @@ testDb.js
 testRedis.js
 dump.rdb
 courses/
-src/utils/similarityTest.js
-src/utils/testSimilarity.js
 tmp/
