@@ -8,37 +8,7 @@
 
 SkillUp is a full-stack course marketplace with separate Express (`Backend/`) and React + Vite (`Frontend/frontend/`) applications, backed by PostgreSQL (Sequelize) and Redis.
 
-This is a **living README**. Update it and `docs/screenshots/` whenever routes, models, env vars, known issues, or UI states change.
-
-## App Screenshots
-
-Current captures live in `docs/screenshots/`. Both were taken against the Vite dev server and reflect the current UI, including placeholder copy and sample counters.
-
-### Home Page (`/`)
-
-`docs/screenshots/home.png` (1920x4949, full-page capture): top navigation bar, hero section, stats strip, "Why Choose Us" section, app store badges, and footer.
-
-<p align="center">
-  <img src="docs/screenshots/home.png" alt="SkillUp Home Page" width="85%" />
-</p>
-
-### About Page (`/about`)
-
-`docs/screenshots/about.png` (1920x1126): navigation bar, About section with `react-countup` metrics, and footer. Note: currently displays placeholder lorem ipsum and unrelated sample metrics (for example "Patient Around World").
-
-<p align="center">
-  <img src="docs/screenshots/about.png" alt="SkillUp About Page" width="85%" />
-</p>
-
-### Screenshot Coverage
-
-| Route | Component | Capture | Status |
-|---|---|---|---|
-| `/` | `Frontend/frontend/src/pages/Home/Home.jsx` | [`docs/screenshots/home.png`](docs/screenshots/home.png) | Captured |
-| `/about` | `Frontend/frontend/src/pages/About/About.jsx` | [`docs/screenshots/about.png`](docs/screenshots/about.png) | Captured |
-| `/login` | `Frontend/frontend/src/components/Login/Login.jsx` | None | Missing |
-| `/register` | `Frontend/frontend/src/components/Register/Register.jsx` | None | Missing |
-| `/cart` | `Frontend/frontend/src/pages/Cart/Cart.jsx` | None | Unrouted in `App.jsx` |
+This is a **living README**. Update it whenever routes, models, env vars, known issues, or UI states change.
 
 ## Current Status
 
@@ -91,8 +61,6 @@ skillup/
 │           ├── pages/             # Home, About, Cart (incomplete), PlaceOrder (incomplete)
 │           ├── App.jsx            # Route definitions
 │           └── StoreContext.jsx   # Commented out
-└── docs/
-    └── screenshots/               # home.png, about.png
 ```
 
 ## Tech Stack
@@ -243,18 +211,11 @@ npm run build
 npm run lint
 ```
 
-## Updating Screenshots
-
-1. Start the frontend (`cd Frontend/frontend && npm run dev`).
-2. Capture updated views and save PNG files under `docs/screenshots/`.
-3. Update the **App Screenshots** section and **Screenshot Coverage** table above in the same commit.
-
 ## Verification Log
 
 Checked against commit `da11948` (base `origin/master`):
 - Pass 1: Read `Backend/server.js`, all files in `Backend/src/routes/`, `Backend/src/modules/`, `Backend/src/controllers/`, `Backend/src/storage/`, `Backend/src/middlewares/`, and `Backend/src/utils/`.
 - Pass 2: Verified `process.env.*` usage, hardcoded `localhost:5000` URLs, route declarations, and `Backend/.gitignore` via grep/shell commands.
-- Pass 3: Inspected `docs/screenshots/home.png` (1920x4949) and `docs/screenshots/about.png` (1920x1126) directly as images.
 - Unverified: Runtime execution of backend startup, frontend `npm run dev` / `npm run build`, and live API requests (dependencies are not installed and Postgres/Redis were not started in this docs-only pass).
 
 ## Authors
