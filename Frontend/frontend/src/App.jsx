@@ -1,31 +1,31 @@
-import React, { useState } from "react";
-import Navbar from "./components/Navbar/Navbar";
-import Home from "./pages/Home/Home";
-import About from "./pages/About/About";
-import { Routes, Route } from "react-router-dom";
-import Footer from "./components/Footer/Footer";
-import PlayStore from "./components/PlayStore/PlayStore";
-import Login from "./components/Login/Login";
-import Register  from "./components/Register/Register";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { Layout } from "./components/Layout";
+import HomePage from "./pages/HomePage";
+import ProgramPage from "./pages/ProgramPage";
+import DashboardPage from "./pages/DashboardPage";
+import WorkoutsPage from "./pages/WorkoutsPage";
+import WorkoutDetailPage from "./pages/WorkoutDetailPage";
+import SignupPage from "./pages/SignupPage";
+import ProfilePage from "./pages/ProfilePage";
+import CheckoutPage from "./pages/CheckoutPage";
+import FaqPage from "./pages/FaqPage";
 
-const App = () => {
-  const [showLogin, setShowLogin] = useState(false);
+export default function App() {
   return (
-    <>
-      {showLogin ? <Login setShowLogin={setShowLogin} /> : <></>}
-
-      <div className="app">
-        <Navbar setShowLogin={setShowLogin} />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/register" element={<Register setShowLogin={setShowLogin} />} />
-          <Route path="/login" element={<Login setShowLogin={setShowLogin}/>}/>
-        </Routes>
-      </div>
-      <Footer />
-    </>
+    <Layout>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/program" element={<ProgramPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/workouts" element={<WorkoutsPage />} />
+        <Route path="/workouts/:slug" element={<WorkoutDetailPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/login" element={<SignupPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Layout>
   );
-};
-
-export default App;
+}
